@@ -1,0 +1,26 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+.fleet/
+.zed/
+*.swp
+*.swo
+
+# Claude — versiona apenas commands compartilhados; settings pessoais ignorados
+.claude/*
+!.claude/commands/
+
+# Dependências (defaults — adicione conforme stack)
+node_modules/
+vendor/
+__pycache__/
+target/
+
+# Logs e temp
+*.log
+.env
+.env.local

@@ -1,0 +1,62 @@
+# CLAUDE.md — Instruções para sessões Claude no {{NOME_PROJETO}}
+
+> Auto-carregado em toda sessão Claude. Mantenha curto e focado em regras críticas + mapa de memórias.
+>
+> Este arquivo é **complementar** ao `~/.claude/CLAUDE.md` (preferências pessoais globais). Aqui ficam apenas regras/contexto **específicos deste projeto**.
+
+## 📦 Projeto
+
+- **Nome**: {{NOME_PROJETO}}
+- **Stack**: {{STACK}}
+- **Repo**: {{REMOTE}}
+- **Início**: {{DATA_INICIO}}
+
+## ⚡ Slash commands
+
+Comandos universais herdados de `~/.claude/commands/`:
+- `/discovery <tarefa>` — Discovery completo de 8 passos
+- `/discovery-curto <tarefa>` — Discovery enxuto
+- `/anuncia <escopo>` — Adiciona linha em ACTIVE_WORK + commit
+- `/handoff <slug>` — Encerra sessão estruturada
+- `/init-projeto <nome>` — Bootstrap (não use neste projeto, já configurado)
+
+Comandos específicos deste projeto: ver `.claude/commands/`. Lista vazia inicialmente — adicione conforme padrões emergirem.
+
+## 🧠 Memórias por contexto da tarefa
+
+Mapeie aqui memórias específicas deste projeto conforme você for criando. Exemplo:
+
+| Se vou trabalhar com... | Memórias-chave |
+|---|---|
+| **(módulo A)** | _vazio inicialmente — preencher conforme criar memórias_ |
+| **(módulo B)** | _idem_ |
+
+## 🚨 Regras-killer específicas deste projeto
+
+(Adicionar conforme aprender com a operação.)
+
+Regras universais já em `~/.claude/CLAUDE.md`:
+- Não dropar DB sem ok explícito
+- Mockup HTML antes de tela nova
+- Lint/format completo antes de commit
+- `git add` seletivo
+- `gh pr create --head` explícito
+- Pergunta antes de ações destrutivas
+
+## 🛠 Stack & convenções específicas
+
+(Adicionar conforme escolhas arquiteturais do projeto.)
+
+## 📁 Estrutura
+
+```
+ACTIVE_WORK.md             ← Quem está fazendo o quê AGORA + código intocável
+STATUS.md                  ← Sprint atual + warnings
+COLLABORATION_PROTOCOL.md  ← Discovery → Trabalho → Handoff
+INDEX.md                   ← Mapa de docs autoritativas
+.claude/commands/          ← Slash commands específicos
+```
+
+## 🔁 Multi-sessão
+
+Se múltiplas sessões Claude rodarem em paralelo neste repo, **sempre rodar `/discovery`** no início. Branch contaminada → usar `git worktree add /tmp/{{NOME_PROJETO}}-<nome>`.
