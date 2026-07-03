@@ -12,10 +12,22 @@
 ├── COLLABORATION_PROTOCOL.md       ← Discovery → Trabalho → Handoff
 ├── INDEX.md                        ← Mapa de docs autoritativas
 ├── .gitignore                      ← Permite .claude/commands/, ignora settings.local.json
-└── .claude/
-    └── commands/
-        └── README.md               ← Como adicionar comandos específicos
+├── .claude/
+│   └── commands/
+│       └── README.md               ← Como adicionar comandos específicos
+└── templates/
+    └── agents/                     ← Templates dos subagentes (ux/dev/qa/revisor) + receita
 ```
+
+## 🤖 Agentes especializados
+
+`templates/agents/` traz um time de subagentes **fill-in** que o `/init-projeto` materializa em `.claude/agents/` **adaptado à stack** do projeto. Leia `templates/agents/README.md` (receita: lineup por stack + placeholders + modelos).
+
+- Base: `ux-designer`, `dev-backend`, `dev-frontend`, `qa-testes`
+- Variantes: `qa-manual` (projeto sem testes automatizados), `revisor-codigo` (padrão), `revisor-arquitetura` (multi-tenant/personas/ADRs)
+- `_claude_md_section.md`: bloco pronto pra colar no CLAUDE.md (tabela etapa→agente)
+
+Cadeia padrão: `ux-designer` → mockup aprovado → `dev-backend` ∥ `dev-frontend` → `qa-*` → `revisor-*` → merge. Grau A (forte, não-bloqueante). Cada agente lê o CLAUDE.md do projeto (fonte da verdade).
 
 ## Como usar
 
